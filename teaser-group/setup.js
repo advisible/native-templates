@@ -1,15 +1,10 @@
 adk.cmd.push(() => {
     const { publisherId, publisherRoot } = window.advisible
 
-    const contentDisplayConfig = {
-        render: 'com.advisible.native.teaser',
-        target: '_blank',
-    }
-
     adk.config()
         .addBreakpoint('xs', 250)
         .addBreakpoint('sm', 768)
-        .addBreakpoint('md', 1020)
+        .addBreakpoint('md', 1024)
         .addBreakpoint('lg', 1200)
         .addBreakpoint('xl', 1340)
 
@@ -20,7 +15,10 @@ adk.cmd.push(() => {
             .abstract()
             .params({
                 adapters: {
-                    'com.advisible.content-display': contentDisplayConfig,
+                    'com.advisible.content-display': {
+                        render: 'com.advisible.native.teaser',
+                        target: '_blank',
+                    },
                 },
             }))
 
@@ -34,5 +32,13 @@ adk.cmd.push(() => {
 
         .init(publisherId)
 
-    adk.container.attach()
+    // For SPA users: container attachment is handled automatically
+    // by the adk-react library, so the following code can be omitted:
+    const handleReady = () => {
+        adk.container.attach()
+    }
+
+    document.readyState === 'loading' ?
+        document.addEventListener('DOMContentLoaded', handleReady) :
+        handleReady()
 })

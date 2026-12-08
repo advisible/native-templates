@@ -1,54 +1,51 @@
-.native-teaser {
-    --advertiser-color: #a42727;
-    --background-color: none;
-    --border-color: #ddd;
-    --headline-color: #000;
-    --lead-color: #000;
-    --marking-color: #555;
+[data-adk-container] {
+    --background: #fbfbfb;
+    --color-advertiser: #1890ff;
+    --color-border: #e5e8ec;
+    --color-default: #202124;
+    --color-marking: #777;
+    --font-family: "Poppins", "Arial", sans-serif;
+    --font-family-headline: "Poppins", "Arial", sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
-    .native-teaser {
-        --advertiser-color: #2791c1;
-        --background-color: #2b2b2b;
-        --border-color: #444;
-        --headline-color: #fff;
-        --lead-color: #fff;
-        --marking-color: #ddd;
+   [data-adk-container] {
+        --background: #2b2b2b;
+        --color-advertiser: #6ab7ff;
+        --color-border: #ffffff1f;
+        --color-default: #ffffffde;
+        --color-marking: #ddd;
     }
 }
 
 .native-teaser {
-    background: var(--background-color);
-    border: 1px solid var(--border-color);
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+    font-family: var(--font-family);
+    color: var(--color-default);
+    display: block;
     height: 100%;
     text-decoration: none;
-    padding: 0 10px 10px 10px;
-    overflow: hidden;
     overflow-wrap: anywhere;
-    border-radius: 10px;
+    background: var(--background);
+    border: 1px solid var(--color-border);
+    padding: 0 10px 10px;
+}
+
+.native-teaser * {
+    margin: 0;
 }
 
 .native-teaser__marking {
-    color: var(--marking-color);
+    font-family: inherit;
     font-size: 10px;
+    padding: 3px 0;
+    color: var(--color-marking);
     letter-spacing: 0.5px;
-    padding: 2px 0;
-}
-
-.native-teaser__advertiser {
-    color: var(--advertiser-color);
-    font-weight: 600;
-    margin-right: 6px;
 }
 
 .native-teaser__asset {
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    margin-bottom: 5px;
+    margin-bottom: 7px;
 }
 
 .native-teaser__asset > img,
@@ -59,18 +56,21 @@
 }
 
 .native-teaser__headline {
-    color: var(--headline-color);
-    font-family: inherit;
-    font-size: 17px;
-    font-weight: 600;
+    font-family: var(--font-family-headline);
+    font-size: clamp(16px, 3vw, 20px);
+    font-weight: bold;
     line-height: 1.3;
     margin-bottom: 4px;
 }
 
 .native-teaser__lead {
-    color: var(--lead-color);
     font-family: inherit;
     font-size: 14px;
-    font-weight: 300;
-    line-height: 1.3;
+    line-height: 1.5;
+}
+
+.native-teaser__advertiser {
+    color: var(--color-advertiser);
+    font-weight: bold;
+    margin-right: 6px;
 }

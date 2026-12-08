@@ -1,0 +1,75 @@
+[data-adk-container] {
+    --color-advertiser: #1890ff;
+    --color-default: #202124;
+    --color-marking: #777;
+    --font-family: "Poppins", "Arial", sans-serif;
+    --font-family-headline: "Poppins", "Arial", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+   [data-adk-container] {
+        --color-advertiser: #6ab7ff;
+        --color-default: #ffffffde;
+        --color-marking: #a0a0a0;
+    }
+}
+
+.native-teaser {
+    font-family: var(--font-family);
+    color: var(--color-default);
+    display: block;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.native-teaser * {
+    margin: 0;
+}
+
+.native-teaser__marking {
+    font-family: inherit;
+    font-size: 10px;
+    padding: 0 0 2px 2px;
+    color: var(--color-marking);
+    letter-spacing: 0.5px;
+}
+
+.native-teaser__asset {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    margin-bottom: 7px;
+    border-radius: 8px;
+}
+
+.native-teaser__asset > img,
+.native-teaser__asset > [data-adk-video] {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.native-teaser__headline {
+    font-family: var(--font-family-headline);
+    font-size: clamp(16px, 3vw, 20px);
+    font-weight: bold;
+    line-height: 1.3;
+    margin-bottom: 4px;
+}
+
+.native-teaser__lead {
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.native-teaser__advertiser {
+    color: var(--color-advertiser);
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+@media (min-width: 768px) {
+    .native-teaser__lead {
+        font-size: 15px;
+    }
+}

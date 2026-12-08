@@ -1,0 +1,14 @@
+<article class="native-article">
+    <div class="native-article__marking">THIS ARTICLE IS AN AD</div>
+    <h1 class="native-article__headline">%headline%</h1>
+    <figure class="native-article__asset">
+        <div>
+            {#ifdef srcAttrs}<img alt="%headline%" %srcAttrs% />{/ifdef}
+            %video%
+        </div>
+        {#ifdef assetCaption}<figcaption>%assetCaption%</figcaption>{/ifdef}
+    </figure>
+    <div class="native-article__advertiser">%advertiser%</div>
+    <div class="native-article__lead">%lead%</div>
+    <div class="native-article__body">%body%</div>
+</article>

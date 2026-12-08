@@ -4,7 +4,7 @@ adk.cmd.push(() => {
     adk.config()
         .addBreakpoint('xs', 250)
         .addBreakpoint('sm', 768)
-        .addBreakpoint('md', 1020)
+        .addBreakpoint('md', 1024)
         .addBreakpoint('lg', 1200)
         .addBreakpoint('xl', 1340)
 
@@ -24,5 +24,13 @@ adk.cmd.push(() => {
 
         .init(publisherId)
 
-    adk.container.attach()
+    // For SPA users: container attachment is handled automatically
+    // by the adk-react library, so the following code can be omitted:
+    const handleReady = () => {
+        adk.container.attach()
+    }
+
+    document.readyState === 'loading' ?
+        document.addEventListener('DOMContentLoaded', handleReady) :
+        handleReady()
 })
