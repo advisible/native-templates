@@ -65,7 +65,7 @@ The following classes are used in teaser templates in the `/teaser-group`, `/tea
 | --- | --- | --- |
 | `.native-teaser` | Outer container of the teaser. | Base typography and text color. Remove link color and text decoration if needed. |
 | `.native-teaser__marking` | Ad disclaimer element, displayed at the very top of the creative. | Match other ad markings if present. |
-| `.native-teaser__asset` | Container for the media content. | Maintain the asset aspect ratio and prevent content shift/overflow. |
+| `.native-teaser__asset` | Container for the media content. | Maintain the asset aspect ratio and prevent content shift/overflow. Target images with the `img` type selector and videos with the `[data-adk-video]` attribute selector. |
 | `.native-teaser__text` | Wrapper for the text content. | Optional padding. |
 | `.native-teaser__headline` | Teaser headline. | Bold and larger than the lead. |
 | `.native-teaser__lead` | Teaser lead. | Thinner and smaller than the headline. |
@@ -78,7 +78,7 @@ The following classes are used in article templates in the `/scroll-article` and
 | --- | --- | --- |
 | `.native-article` | Outer container of the article. | Base typography and text color. |
 | `.native-article__marking` | Ad disclaimer element, displayed at the very top of the creative. | Match other ad markings if present. Keep visible below the site header as the user scrolls through the article. |
-| `.native-article__asset` | Figure wrapper for the main media content and caption. | Maintain the asset aspect ratio and prevent content shift/overflow. Style the `figcaption` with smaller, muted text. |
+| `.native-article__asset` | Figure wrapper for the main media content and caption. | Maintain the asset aspect ratio and prevent content shift/overflow. Target images with the `img` type selector and videos with the `[data-adk-video]` attribute selector. Style the `figcaption` with smaller, muted text. |
 | `.native-article__headline` | Article headline. | Bold and larger than the lead. |
 | `.native-article__text` | Wrapper for the text content. | Optional padding. |
 | `.native-article__lead` | Article lead. | Smaller than the headline, but larger and/or bolder than the body text. |
